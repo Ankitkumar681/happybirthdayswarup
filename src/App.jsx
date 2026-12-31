@@ -150,7 +150,7 @@ export default function App() {
           {/* {party.venue} */}
         </p>
         {/* <a className="btn" href={party.mapLink} target="_blank" rel="noreferrer">Open map</a> */}
-        <a className="btn" href={rsvp} target="_blank" rel="noreferrer">RSVP on WhatsApp</a>
+        <a className="btn" href={rsvp} target="_blank" rel="noreferrer">Wish on WhatsApp</a>
       </section>
 
       {open && (
