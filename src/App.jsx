@@ -15,25 +15,6 @@ function timeLeft() {
   }
 }
 
-function Countdown() {
-  const [t, setT] = useState(timeLeft)
-  useEffect(() => {
-    const id = setInterval(() => setT(timeLeft()), 1000)
-    return () => clearInterval(id)
-  }, [])
-  if (new Date(party.date) <= Date.now()) return <h2>It’s party time! 🎉</h2>
-  return (
-    <div className="timer">
-      {Object.entries(t).map(([label, value], i) => (
-        <div className="block" key={label} style={{ background: COLORS[i] }}>
-          <strong>{value}</strong>
-          <span>{label}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 function Balloons() {
   const [popped, setPopped] = useState([])
   return (
@@ -96,7 +77,40 @@ function Photo({ file, caption, onOpen }) {
     </figure>
   )
 }
+function getTime() {
+  const diff = new Date(party.date) - Date.now()
+  const ms = Math.abs(diff)
+  return {
+    started: diff <= 0,
+    units: {
+      Days: Math.floor(ms / 864e5),
+      Hours: Math.floor(ms / 36e5) % 24,
+      Minutes: Math.floor(ms / 6e4) % 60,
+      Seconds: Math.floor(ms / 1e3) % 60,
+    },
+  }
+}
 
+function Countdown() {
+  const [t, setT] = useState(getTime)
+  useEffect(() => {
+    const id = setInterval(() => setT(getTime()), 1000)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <>
+      <h2>{t.started ? `${party.name} is 1 year old, plus` : 'The birthday starts in'}</h2>
+      <div className="timer">
+        {Object.entries(t.units).map(([label, value], i) => (
+          <div className="block" key={label} style={{ background: COLORS[i] }}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
 export default function App() {
   const [open, setOpen] = useState(null)
   const rsvp = `https://wa.me/${party.whatsapp}?text=${encodeURIComponent(
@@ -114,7 +128,6 @@ export default function App() {
       </header>
 
       <section>
-        <h2>The party starts in</h2>
         <Countdown />
       </section>
 
