@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import party from './config.js'
 import Extras from './Extras.jsx'
+import Music from './Music.jsx'
 
 const COLORS = ['#ff6b6b', '#ffc93c', '#2ec4b6', '#4d96ff', '#9b5de5']
 
@@ -104,6 +105,7 @@ export default function App() {
   return (
     <main>
       <Extras />
+      <Music />
       <header>
         <Balloons />
         <div className="one">1</div>
