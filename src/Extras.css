@@ -1,0 +1,28 @@
+body { background: linear-gradient(135deg, #e3f4ff, #fff1c9, #ffe0ec, #dcfbf3); background-size: 400% 400%; animation: sky 14s ease infinite; padding-bottom: 70px; }
+h1 { animation: pop 1.6s ease-in-out infinite; }
+h2 { color: #6a35c2; }
+.one { animation: wobble 2.4s ease-in-out infinite; }
+.block { animation: pulse 2s ease-in-out infinite; box-shadow: 0 8px 0 #1d2b5333; }
+.block:nth-child(2) { animation-delay: .2s; }
+.block:nth-child(3) { animation-delay: .4s; }
+.block:nth-child(4) { animation-delay: .6s; }
+.btn { transition: transform .2s; }
+.btn:hover { transform: scale(1.1) rotate(-3deg); }
+
+.bunting { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; z-index: 5; pointer-events: none; }
+.bunting i { width: 5.5vw; max-width: 44px; height: 48px; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; animation: swing 1.8s ease-in-out infinite alternate; }
+
+.parade { position: fixed; bottom: 8px; left: 0; font-size: 2.6rem; white-space: nowrap; z-index: 5; pointer-events: none; animation: drive 16s linear infinite; }
+
+.burst { position: fixed; z-index: 20; pointer-events: none; }
+.burst span { position: absolute; font-size: 1.4rem; animation: shoot .8s ease-out forwards; }
+
+@keyframes sky { 50% { background-position: 100% 100%; } }
+@keyframes pop { 50% { transform: scale(1.05); } }
+@keyframes wobble { 25% { transform: translateY(-18px) rotate(-7deg); } 75% { transform: translateY(-8px) rotate(7deg); } }
+@keyframes pulse { 50% { transform: translateY(-10px); } }
+@keyframes swing { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+@keyframes drive { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+@keyframes shoot { from { transform: rotate(var(--angle)) translateX(0); opacity: 1; } to { transform: rotate(var(--angle)) translateX(70px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .parade, .burst, .bunting { display: none; } body, h1, .one, .block { animation: none; } }
