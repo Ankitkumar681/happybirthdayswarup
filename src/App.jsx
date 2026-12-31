@@ -114,7 +114,7 @@ function Countdown() {
 export default function App() {
   const [open, setOpen] = useState(null)
   const rsvp = `https://wa.me/${party.whatsapp}?text=${encodeURIComponent(
-    `We are coming to ${party.name}'s first birthday!`
+    `Happy Birthday Swarup!`
   )}`
   return (
     <main>
